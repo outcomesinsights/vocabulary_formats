@@ -524,8 +524,9 @@ make all     # Regenerate every parquet after editing a TSV (`just parquet` call
 
 All three tee a timestamped log into `claude_stuff/` and print its path. `just test` reads its
 substrate from `VOCABULARY_FORMATS_ATHENA_CSV` (a stock Athena `CONCEPT.csv`) and
-`VOCABULARY_FORMATS_OI_DUCKDB` (a `vocabulation` build, the only place the OI-minted vocabularies
-`CPT4_HCPCS` and `ICD03_*` exist); `just prose` reads its corpora from
+`VOCABULARY_FORMATS_OI_DUCKDB` (`vocabulation`'s untrimmed build, `full_vocabs.duckdb`, the only
+place the OI-minted vocabularies `CPT4_HCPCS` and `ICD03_*` exist; its `synpuf_test_data.duckdb` is
+trimmed, so the check reports SNOMED, RxNorm, and others as missing); `just prose` reads its corpora from
 `VOCABULARY_FORMATS_TABULAR_DUCKDB` and `VOCABULARY_FORMATS_PAPERS_DIR`. None of the four has a
 default: each host sets them in an untracked `.env` at the repo root, which the justfile loads
 (`set dotenv-load`). Copy `.env.example`, which lists the names without values, and fill in this
